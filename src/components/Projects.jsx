@@ -5,9 +5,11 @@ import Section from "./Section";
 import Reveal from "./Reveal";
 import GithubIcon from "./GithubIcon";
 import MediaGallery from "./MediaGallery";
-import { projects } from "../data/projects";
+import { getProjects } from "../data/localizedProjects";
+import { useLang } from "../i18n/LanguageContext";
 
 function ProjectCard({ p }) {
+  const { ui } = useLang();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const panelId = useId();
@@ -31,7 +33,7 @@ function ProjectCard({ p }) {
         <div className="flex items-start justify-between gap-6 mb-6 md:mb-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className="label !text-muted">{p.tag}</span>
-            {p.private && <span className="tag !py-0.5 !text-xs">Código privado</span>}
+            {p.private && <span className="tag !py-0.5 !text-xs">{ui.projects.private}</span>}
           </div>
           {p.href && (
             <a href={p.href} target="_blank" rel="noreferrer" aria-label={`${p.hrefLabel}: ${p.name}`}
@@ -55,11 +57,11 @@ function ProjectCard({ p }) {
                 <a href={p.href} target="_blank" rel="noreferrer" className="btn btn-primary">{p.hrefLabel} <ArrowUpRight size={16} /></a>
               )}
               {p.github && (
-                <a href={p.github} target="_blank" rel="noreferrer" className="btn btn-outline"><GithubIcon size={16} /> Código en GitHub</a>
+                <a href={p.github} target="_blank" rel="noreferrer" className="btn btn-outline"><GithubIcon size={16} /> {ui.projects.github}</a>
               )}
               {hasMore && (
                 <button type="button" onClick={toggle} aria-expanded={open} aria-controls={panelId} className="btn btn-outline">
-                  {open ? "Menos detalles" : "Más detalles"}
+                  {open ? ui.projects.less : ui.projects.more}
                   <ChevronDown size={16} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
                 </button>
               )}
@@ -68,7 +70,7 @@ function ProjectCard({ p }) {
 
           {p.logo && (
             <div className="order-first md:order-last justify-self-start md:justify-self-end w-32 h-32 sm:w-44 sm:h-44 md:w-64 md:h-64 lg:w-80 lg:h-80 flex items-center justify-center">
-              <img src={p.logo} alt={`Logo de ${p.name}`} width={256} height={256} className="w-full h-full object-contain" />
+              <img src={p.logo} alt={ui.projects.logoOf(p.name)} width={256} height={256} className="w-full h-full object-contain" />
             </div>
           )}
         </div>
@@ -93,7 +95,7 @@ function ProjectCard({ p }) {
             <div className="border-t border-line p-5 sm:p-7 md:p-12">
               {p.details?.length > 0 && (
                 <>
-                  <h4 className="label mb-6">Cómo está construido</h4>
+                  <h4 className="label mb-6">{ui.projects.howBuilt}</h4>
                   <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
                     {p.details.map((d) => (
                       <div key={d.title}>
@@ -110,7 +112,7 @@ function ProjectCard({ p }) {
 
           <div className="border-t border-line px-5 sm:px-7 md:px-12 py-4">
             <button type="button" onClick={toggle} className="btn btn-outline !py-2 text-sm">
-              <Minus size={16} /> Minimizar
+              <Minus size={16} /> {ui.projects.minimize}
             </button>
           </div>
         </motion.div>
@@ -120,8 +122,10 @@ function ProjectCard({ p }) {
 }
 
 export default function Projects() {
+  const { lang, ui } = useLang();
+  const projects = getProjects(lang);
   return (
-    <Section id="proyectos" n="03" label="Proyectos" title="Proyectos">
+    <Section id="proyectos" n="03" label={ui.projects.label} title={ui.projects.title}>
       <div className="space-y-6 md:space-y-8">
         {projects.map((p) => (
           <Reveal key={p.name}>

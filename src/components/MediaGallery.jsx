@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { useLang } from "../i18n/LanguageContext";
 
 const VIDEO_RE = /\.(mp4|webm|mov|ogg|m4v)(\?.*)?$/i;
 
 const isVideo = (m) => m.type === "video" || (!m.type && VIDEO_RE.test(m.src));
 
 function Thumb({ m, active, onClick, i }) {
+  const { ui } = useLang();
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Ver ${isVideo(m) ? "vídeo" : "imagen"} ${i + 1}`}
+      aria-label={ui.gallery.view(isVideo(m) ? ui.gallery.video : ui.gallery.image, i + 1)}
       aria-pressed={active}
       className={`relative shrink-0 w-20 h-14 rounded overflow-hidden border bg-raised transition ${active ? "border-accent" : "border-line opacity-70 hover:opacity-100"}`}
     >
@@ -28,6 +30,7 @@ function Thumb({ m, active, onClick, i }) {
 
 // Muestra imágenes y vídeos del proyecto con un visor principal y miniaturas.
 export default function MediaGallery({ media, name }) {
+  const { ui } = useLang();
   const [idx, setIdx] = useState(0);
   const [broken, setBroken] = useState({});
   const current = media[idx];
@@ -36,7 +39,7 @@ export default function MediaGallery({ media, name }) {
     <div className="flex flex-col gap-3 min-w-0">
       <div className="rounded-md overflow-hidden border border-line bg-raised aspect-[16/10] flex items-center justify-center">
         {broken[idx] ? (
-          <p className="text-sm text-muted px-6 text-center">No se pudo cargar este archivo: {current.src}</p>
+          <p className="text-sm text-muted px-6 text-center">{ui.gallery.loadError} {current.src}</p>
         ) : isVideo(current) ? (
           <video
             key={current.src}
@@ -44,7 +47,7 @@ export default function MediaGallery({ media, name }) {
             playsInline
             preload="metadata"
             poster={current.poster}
-            aria-label={current.alt || `Vídeo de ${name}`}
+            aria-label={current.alt || ui.gallery.videoOf(name)}
             onError={() => setBroken((b) => ({ ...b, [idx]: true }))}
             className="w-full h-full object-contain bg-black"
           >
@@ -54,7 +57,7 @@ export default function MediaGallery({ media, name }) {
           <img
             key={current.src}
             src={current.src}
-            alt={current.alt || `Captura de ${name}`}
+            alt={current.alt || ui.gallery.shotOf(name)}
             loading="lazy"
             onError={() => setBroken((b) => ({ ...b, [idx]: true }))}
             className="w-full h-full object-contain"

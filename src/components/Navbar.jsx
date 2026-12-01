@@ -1,16 +1,32 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { useLang } from "../i18n/LanguageContext";
 
-const links = [
-  { label: "Perfil", href: "#perfil" },
-  { label: "Experiencia", href: "#experiencia" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Habilidades", href: "#skills" },
-  { label: "Formación", href: "#educacion" },
-];
+function LangSwitch({ className = "" }) {
+  const { lang, setLang, ui } = useLang();
+  return (
+    <div role="group" aria-label={ui.nav.language} className={`inline-flex items-center rounded-full border border-line p-0.5 mono text-xs ${className}`}>
+      {["es", "en"].map((l) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          aria-label={l === "es" ? "Español" : "English"}
+          className={`px-3 py-2 rounded-full uppercase transition-colors ${lang === l ? "bg-accent text-base" : "text-muted hover:text-ink"}`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Navbar() {
+  const { ui } = useLang();
+  const links = ui.nav.links;
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -28,7 +44,7 @@ export default function Navbar() {
         className="fixed top-0 inset-x-0 z-50 bg-base/80 backdrop-blur-md border-b border-line"
       >
         <div className="max-w-7xl mx-auto h-16 px-5 sm:px-6 flex items-center justify-between">
-          <a href="#" aria-label="Raúl Ramírez Alfaro, inicio" className="py-1.5 pr-4"><img src="/logo.svg" alt="" width={36} height={36} className="w-9 h-9" /></a>
+          <a href="#" aria-label={ui.nav.home} className="py-1.5 pr-4"><img src="/logo.svg" alt="" width={36} height={36} className="w-9 h-9" /></a>
 
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted">
             {links.map((l) => (
@@ -36,9 +52,15 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <a href="#contacto" className="hidden md:inline-flex btn btn-primary !py-2.5">Contacto</a>
+          <div className="hidden md:flex items-center gap-4">
+            <LangSwitch />
+            <a href="#contacto" className="btn btn-primary !py-2.5">{ui.nav.contact}</a>
+          </div>
 
-          <button onClick={() => setOpen(true)} className="md:hidden p-3 -mr-3" aria-label="Abrir menú"><Menu size={24} /></button>
+          <div className="md:hidden flex items-center gap-1 -mr-3">
+            <LangSwitch />
+            <button onClick={() => setOpen(true)} className="p-3" aria-label={ui.nav.openMenu}><Menu size={24} /></button>
+          </div>
         </div>
       </motion.header>
 
@@ -53,10 +75,10 @@ export default function Navbar() {
           >
             <div className="h-16 px-6 flex items-center justify-between">
               <img src="/logo.svg" alt="Raúl Ramírez Alfaro" width={36} height={36} className="w-9 h-9" />
-              <button onClick={() => setOpen(false)} className="p-3 -mr-3" aria-label="Cerrar menú"><X size={24} /></button>
+              <button onClick={() => setOpen(false)} className="p-3 -mr-3" aria-label={ui.nav.closeMenu}><X size={24} /></button>
             </div>
             <nav className="flex-1 px-6 flex flex-col justify-center gap-2">
-              {[...links, { label: "Contacto", href: "#contacto" }].map((l, i) => (
+              {[...links, { label: ui.nav.contact, href: "#contacto" }].map((l, i) => (
                 <motion.a
                   key={l.href}
                   href={l.href}

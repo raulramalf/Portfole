@@ -1,0 +1,151 @@
+// Textos de la interfaz en cada idioma.
+export const UI = {
+  es: {
+    meta: {
+      title: "Raúl Ramírez Alfaro | Desarrollador de Software y Automatizador de procesos con IA",
+      description:
+        "Portfolio profesional de Raúl Ramírez Alfaro, desarrollador de software y automatizador de procesos con IA en Sevilla. Especializado en backend (Java, Python, PHP, Node.js), ERP Odoo y n8n.",
+    },
+    nav: {
+      links: [
+        { label: "Perfil", href: "#perfil" },
+        { label: "Experiencia", href: "#experiencia" },
+        { label: "Proyectos", href: "#proyectos" },
+        { label: "Habilidades", href: "#skills" },
+        { label: "Formación", href: "#educacion" },
+      ],
+      contact: "Contacto",
+      home: "Raúl Ramírez Alfaro, inicio",
+      openMenu: "Abrir menú",
+      closeMenu: "Cerrar menú",
+      language: "Idioma",
+      switchTo: "Cambiar a español",
+    },
+    hero: {
+      badge: "DISPONIBLE · SEVILLA · DISPONIBLE · SEVILLA · ",
+      kicker: "Desarrollador de software · Automatización con IA",
+      intro:
+        "Backend y frontend con Java, PHP, Python y Node.js. Código mantenible, buenas prácticas de arquitectura y automatización de procesos.",
+      projects: "Ver proyectos",
+      contact: "Contactar",
+    },
+    marquee: { label: "Tecnologías con las que trabajo", resume: "Reanudar la animación de tecnologías", pause: "Pausar la animación de tecnologías" },
+    about: {
+      label: "Perfil",
+      title: "Sobre mí",
+      statement:
+        "Prefiero comprender en profundidad una tecnología antes de incorporarla a un proyecto, priorizando la solidez técnica frente a la adopción apresurada de nuevas herramientas. Me interesa automatizar procesos y reducir tareas repetitivas para aportar valor real a los equipos.",
+      areas: [
+        ["Backend", "Java, Python, PHP y Node.js; APIs y bases de datos relacionales."],
+        ["Frontend", "JavaScript y React con Tailwind CSS."],
+        ["ERP Odoo", "Módulos en Python, vistas XML/QWeb e integraciones."],
+        ["Automatización e IA", "Flujos con n8n y Make; integración de IA en procesos de desarrollo."],
+      ],
+    },
+    experience: { label: "Trayectoria", title: "Experiencia" },
+    projects: {
+      label: "Proyectos",
+      title: "Proyectos",
+      private: "Código privado",
+      github: "Código en GitHub",
+      more: "Más detalles",
+      less: "Menos detalles",
+      minimize: "Minimizar",
+      howBuilt: "Cómo está construido",
+      logoOf: (name) => `Logo de ${name}`,
+    },
+    gallery: {
+      video: "vídeo",
+      image: "imagen",
+      view: (kind, n) => `Ver ${kind} ${n}`,
+      loadError: "No se pudo cargar este archivo:",
+      videoOf: (name) => `Vídeo de ${name}`,
+      shotOf: (name) => `Captura de ${name}`,
+    },
+    skills: { label: "Stack", title: "Habilidades", groups: ["Backend", "Frontend", "Bases de datos", "Automatización e IA", "Herramientas"] },
+    education: { label: "Formación", title: "Estudios" },
+    contact: {
+      label: "Contacto",
+      title: "¿Hablamos?",
+      text: "Busco oportunidades como desarrollador de software en Sevilla y alrededores, en modalidad presencial, híbrida o remota.",
+      copy: "Copiar email",
+      copied: "¡Copiado!",
+      copiedStatus: "Email copiado al portapapeles",
+      location: "Sevilla, España",
+    },
+  },
+  en: {
+    meta: {
+      title: "Raúl Ramírez Alfaro | Software Developer & AI Process Automation",
+      description:
+        "Portfolio of Raúl Ramírez Alfaro, software developer and AI process automation specialist based in Seville, Spain. Backend (Java, Python, PHP, Node.js), Odoo ERP and n8n.",
+    },
+    nav: {
+      links: [
+        { label: "Profile", href: "#perfil" },
+        { label: "Experience", href: "#experiencia" },
+        { label: "Projects", href: "#proyectos" },
+        { label: "Skills", href: "#skills" },
+        { label: "Education", href: "#educacion" },
+      ],
+      contact: "Contact",
+      home: "Raúl Ramírez Alfaro, home",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      language: "Language",
+      switchTo: "Switch to English",
+    },
+    hero: {
+      badge: "AVAILABLE · SEVILLE · AVAILABLE · SEVILLE · ",
+      kicker: "Software developer · AI automation",
+      intro:
+        "Backend and frontend with Java, PHP, Python and Node.js. Maintainable code, solid architecture practices and process automation.",
+      projects: "View projects",
+      contact: "Get in touch",
+    },
+    marquee: { label: "Technologies I work with", resume: "Resume technologies animation", pause: "Pause technologies animation" },
+    about: {
+      label: "Profile",
+      title: "About me",
+      statement:
+        "I prefer to understand a technology in depth before bringing it into a project, favouring technical soundness over hasty adoption of new tools. I'm interested in automating processes and cutting repetitive tasks to bring real value to teams.",
+      areas: [
+        ["Backend", "Java, Python, PHP and Node.js; APIs and relational databases."],
+        ["Frontend", "JavaScript and React with Tailwind CSS."],
+        ["Odoo ERP", "Python modules, XML/QWeb views and integrations."],
+        ["Automation & AI", "n8n and Make workflows; AI integration in development processes."],
+      ],
+    },
+    experience: { label: "Career", title: "Experience" },
+    projects: {
+      label: "Projects",
+      title: "Projects",
+      private: "Private code",
+      github: "Code on GitHub",
+      more: "More details",
+      less: "Fewer details",
+      minimize: "Collapse",
+      howBuilt: "How it's built",
+      logoOf: (name) => `${name} logo`,
+    },
+    gallery: {
+      video: "video",
+      image: "image",
+      view: (kind, n) => `View ${kind} ${n}`,
+      loadError: "This file could not be loaded:",
+      videoOf: (name) => `${name} video`,
+      shotOf: (name) => `${name} screenshot`,
+    },
+    skills: { label: "Stack", title: "Skills", groups: ["Backend", "Frontend", "Databases", "Automation & AI", "Tools"] },
+    education: { label: "Education", title: "Studies" },
+    contact: {
+      label: "Contact",
+      title: "Let's talk?",
+      text: "I'm looking for opportunities as a software developer in Seville and the surrounding area, on-site, hybrid or remote.",
+      copy: "Copy email",
+      copied: "Copied!",
+      copiedStatus: "Email copied to clipboard",
+      location: "Seville, Spain",
+    },
+  },
+};

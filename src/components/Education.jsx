@@ -1,35 +1,14 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
-
-const education = [
-  {
-    title: "Ciclo Formativo de Grado Superior",
-    subtitle: "Web/Multimedia Management and Webmaster",
-    institution: "Cesur",
-    period: "Sept. 2024 - Jun. 2026",
-    note: "Formación especializada en arquitectura web, integración de multimedia, gestión de servidores y desarrollo full-stack.",
-  },
-  {
-    title: "Ciclo Formativo de Grado Medio",
-    subtitle: "Informática, Comunicaciones y Asistencia Técnica",
-    institution: "Cesur",
-    period: "2022 - 2024",
-    note: "Fundamentos de redes de comunicación, montaje de sistemas informáticos, bases de datos y soporte a usuarios.",
-  },
-  {
-    title: "Educación Secundaria Obligatoria",
-    subtitle: "Orientación Científico-Tecnológica",
-    institution: "IES Rodrigo Caro",
-    period: "2017 - 2022",
-    note: "Formación básica con orientación hacia tecnología, razonamiento lógico y ciencias aplicadas.",
-  },
-];
+import { education } from "../data/education";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function Education() {
+  const { lang, ui } = useLang();
   return (
-    <Section id="educacion" n="05" label="Formación" title="Estudios">
+    <Section id="educacion" n="05" label={ui.education.label} title={ui.education.title}>
       <div className="border-t border-line">
-        {education.map((edu, i) => (
+        {education[lang].map((edu, i) => (
           <motion.div
             key={edu.title}
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}

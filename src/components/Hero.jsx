@@ -2,10 +2,11 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import WordReveal from "./WordReveal";
-
-const BADGE = "DISPONIBLE · SEVILLA · DISPONIBLE · SEVILLA · ";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function Hero() {
+  const { ui } = useLang();
+  const BADGE = ui.hero.badge;
   const ref = useRef(null);
   const [photo, setPhoto] = useState("/profile.jpg");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -20,7 +21,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6 }}
             className="label mb-8"
           >
-            Desarrollador de software · Automatización con IA
+            {ui.hero.kicker}
           </motion.p>
 
           <h1 className="mega text-[clamp(3rem,15vw,10.5rem)] md:text-[clamp(3.5rem,9.5vw,10.5rem)] lg:text-[clamp(3.5rem,13vw,10.5rem)]">
@@ -33,16 +34,15 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.7 }}
             className="mt-8 md:mt-10 text-base md:text-xl text-muted max-w-xl leading-relaxed"
           >
-            Backend y frontend con Java, PHP, Python y Node.js. Código mantenible, buenas prácticas de arquitectura y
-            automatización de procesos.
+            {ui.hero.intro}
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.7 }}
             className="mt-8 md:mt-10 flex flex-wrap gap-3"
           >
-            <a href="#proyectos" className="btn btn-primary group">Ver proyectos <ArrowDown size={16} className="group-hover:translate-y-0.5 transition-transform" /></a>
-            <a href="#contacto" className="btn btn-outline group">Contactar <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" /></a>
+            <a href="#proyectos" className="btn btn-primary group">{ui.hero.projects} <ArrowDown size={16} className="group-hover:translate-y-0.5 transition-transform" /></a>
+            <a href="#contacto" className="btn btn-outline group">{ui.hero.contact} <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" /></a>
           </motion.div>
         </motion.div>
 

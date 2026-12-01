@@ -2,20 +2,14 @@ import { motion } from "framer-motion";
 import Section from "./Section";
 import ScrollText from "./ScrollText";
 
-const STATEMENT =
-  "Prefiero comprender en profundidad una tecnología antes de incorporarla a un proyecto, priorizando la solidez técnica frente a la adopción apresurada de nuevas herramientas. Me interesa automatizar procesos y reducir tareas repetitivas para aportar valor real a los equipos.";
-
-const areas = [
-  ["Backend", "Java, Python, PHP y Node.js; APIs y bases de datos relacionales."],
-  ["Frontend", "JavaScript y React con Tailwind CSS."],
-  ["ERP Odoo", "Módulos en Python, vistas XML/QWeb e integraciones."],
-  ["Automatización e IA", "Flujos con n8n y Make; integración de IA en procesos de desarrollo."],
-];
+import { useLang } from "../i18n/LanguageContext";
 
 export default function About() {
+  const { ui } = useLang();
+  const { label, title, statement, areas } = ui.about;
   return (
-    <Section id="perfil" n="01" label="Perfil" title="Sobre mí">
-      <ScrollText text={STATEMENT} className="text-[1.4rem] sm:text-3xl md:text-4xl font-semibold tracking-tight leading-[1.25] max-w-5xl" />
+    <Section id="perfil" n="01" label={label} title={title}>
+      <ScrollText text={statement} className="text-[1.4rem] sm:text-3xl md:text-4xl font-semibold tracking-tight leading-[1.25] max-w-5xl" />
 
       <dl className="mt-14 md:mt-20 border-t border-line">
         {areas.map(([k, v], i) => (
