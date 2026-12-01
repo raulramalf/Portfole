@@ -5,55 +5,52 @@ import Reveal from "./Reveal";
 
 const experience = [
   {
-    role: "Desarrollador Backend",
+    role: "Desarrollador Backend (Python / Odoo)",
     company: "Ingetexia Projects",
-    period: "Feb. 2026 - Jun. 2026",
-    location: "Sevilla · Híbrido",
+    period: "Ene. 2026 - Jul. 2026",
+    location: "Sevilla, Andalucía, España",
     description:
-      "Desarrollo, personalización y mantenimiento del ERP Odoo, adaptando el software a flujos de trabajo empresariales complejos.",
+      "Desarrollo backend sobre Odoo para digitalizar y automatizar los procesos internos de la empresa.",
     bullets: [
-      "Desarrollo de módulos personalizados en Python para extender funcionalidades nativas de Odoo.",
-      "Integración de Odoo con plataformas externas y consumo/exposición de APIs REST.",
-      "Diseño y personalización de vistas e interfaces de usuario utilizando XML y QWeb.",
-      "Gestión y optimización de consultas en bases de datos PostgreSQL.",
-      "Mantenimiento, debugging técnico y optimización del rendimiento del código existente.",
-    ],
-  },
-  {
-    role: "Desarrollador Web Full-Stack",
-    company: "CodeArts Solutions",
-    period: "Ene. 2025 - Mar. 2025",
-    location: "Sevilla · Remoto",
-    description:
-      "Formación práctica intensiva en desarrollo web colaborando en proyectos reales de la empresa.",
-    bullets: [
-      "Desarrollo con React, PHP, Tailwind CSS, JavaScript, DynamoDB, Docker, Symfony y Laravel.",
-      "Flujos avanzados con Git/GitHub: gestión de ramas (Gitflow), pull requests y code reviews.",
-      "Adquisición de una perspectiva completa del ciclo de vida del software en equipos ágiles.",
+      "Desarrollé módulos personalizados de Odoo en Python (modelos, ORM y lógica de negocio) adaptados a los procesos internos de la empresa.",
+      "Integré APIs REST externas con Odoo para centralizar el intercambio de datos y automatizar procesos operativos.",
+      "Personalicé vistas, plantillas e informes con XML y QWeb.",
+      "Optimicé consultas y mantuve la integridad de la base de datos PostgreSQL; depuré y estabilicé código heredado.",
     ],
   },
   {
     role: "Operador de Telemarketing",
-    company: "Grupo ACERCA",
-    period: "Jun. 2025 - Ago. 2025",
-    location: "Sevilla",
-    description:
-      "Atención profesional a clientes y gestión de bases de datos operativas.",
+    company: "Grupo Acerca",
+    period: "May. 2025 - Oct. 2025",
+    location: "Sevilla, Andalucía, España",
+    description: "",
     bullets: [
-      "Desarrollo avanzado de comunicación asertiva y negociación.",
-      "Trabajo por objetivos diarios y resolución proactiva de incidencias de clientes.",
+      "Atención al cliente y gestión de llamadas comerciales con objetivos diarios.",
+      "Comunicación con clientes y manejo de objeciones.",
     ],
   },
   {
-    role: "Alumno de Prácticas",
+    role: "Desarrollador Web",
+    company: "CodeArts Solutions",
+    period: "Ene. 2025 - Jul. 2025",
+    location: "Sevilla, Andalucía, España",
+    description:
+      "Desarrollo de aplicaciones web full stack para clientes de la empresa.",
+    bullets: [
+      "Desarrollé funcionalidades front-end con React y JavaScript, y back-end con PHP (Symfony y Laravel).",
+      "Trabajé con entornos Docker y bases de datos DynamoDB.",
+      "Colaboré con el equipo mediante Git/GitHub (ramas y control de versiones).",
+    ],
+  },
+  {
+    role: "Técnico del Centro de Asistencia de TI",
     company: "Grupo MPE",
     period: "Abr. 2024 - Jun. 2024",
-    location: "Sevilla",
-    description:
-      "Soporte técnico y mantenimiento de infraestructura informática.",
+    location: "Sevilla, Andalucía, España",
+    description: "",
     bullets: [
-      "Mantenimiento preventivo/correctivo de equipos informáticos y redes de área local.",
-      "Administración de Active Directory y soporte de primer y segundo nivel a usuarios.",
+      "Mantenimiento, configuración y puesta en marcha de equipos informáticos.",
+      "Diagnóstico y resolución de incidencias de software y hardware para usuarios.",
     ],
   },
 ];
@@ -82,7 +79,7 @@ export default function Experience() {
             <Reveal className="md:pl-12" delay={80}>
               <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">{job.role}</h3>
               <p className="text-accent mt-1">{job.company}</p>
-              <p className="text-muted mt-4 leading-relaxed max-w-2xl">{job.description}</p>
+              {job.description && <p className="text-muted mt-4 leading-relaxed max-w-2xl">{job.description}</p>}
               <ul className="mt-4 space-y-2 text-sm text-muted leading-relaxed max-w-2xl">
                 {job.bullets.map((b) => (
                   <li key={b} className="flex gap-3"><span className="mt-2 w-1.5 h-px bg-accent shrink-0 scale-x-[2]" />{b}</li>

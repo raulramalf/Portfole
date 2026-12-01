@@ -21,22 +21,22 @@ Actualmente en búsqueda activa de oportunidades como desarrollador de software 
 y alrededores, en modalidad presencial, híbrida o remota.
 
 ## Experiencia
-- Desarrollador Backend — INGETEXIA PROJECTS (Sevilla), febrero 2026 - junio 2026 (5 meses)
-  Implementación, personalización y mantenimiento del ERP Odoo.
-  - Desarrollo de módulos personalizados en Python para extender funcionalidades de Odoo.
-  - Integración de Odoo con plataformas externas y APIs de terceros.
-  - Personalización de vistas e interfaces con XML y QWeb.
-  - Gestión y optimización de estructuras de datos en PostgreSQL.
-  - Mantenimiento, debugging y mejora de rendimiento del código existente.
+- Desarrollador Backend (Python / Odoo) — INGETEXIA PROJECTS (Sevilla), enero 2026 - julio 2026 (7 meses)
+  Desarrollo backend sobre Odoo para digitalizar y automatizar los procesos internos de la empresa.
+  - Módulos personalizados de Odoo en Python (modelos, ORM y lógica de negocio).
+  - Integración de APIs REST externas con Odoo para centralizar datos y automatizar procesos.
+  - Personalización de vistas, plantillas e informes con XML y QWeb.
+  - Optimización de consultas y mantenimiento de la integridad de PostgreSQL; depuración y estabilización de código heredado.
 
-- Operador de telemarketing — Grupo ACERCA (Sevilla), junio 2025 - agosto 2025 (3 meses)
+- Operador de telemarketing — Grupo Acerca (Sevilla), mayo 2025 - octubre 2025 (6 meses)
+  Atención al cliente y gestión de llamadas comerciales con objetivos diarios; manejo de objeciones.
 
-- Desarrollador Web — CodeArts Solutions (Sevilla), enero 2025 - marzo 2025 (3 meses)
-  Formación práctica con React, PHP, Tailwind CSS, JavaScript, DynamoDB, Docker,
-  Git y GitHub, JSON, Symfony y Laravel. Uso intensivo de Git/GitHub trabajando en
-  equipo, gestión de ramas y colaboración en proyectos reales.
+- Desarrollador Web — CodeArts Solutions (Sevilla), enero 2025 - julio 2025 (7 meses)
+  Aplicaciones web full stack para clientes: front-end con React y JavaScript, back-end con
+  PHP (Symfony y Laravel), Docker, DynamoDB y trabajo en equipo con Git/GitHub.
 
-- Alumno de prácticas — Grupo MPE (Sevilla), abril 2024 - junio 2024 (3 meses)
+- Técnico del centro de asistencia de TI — Grupo MPE (Sevilla), abril 2024 - junio 2024 (3 meses)
+  Mantenimiento, configuración y puesta en marcha de equipos; diagnóstico y resolución de incidencias de software y hardware.
 
 ## Educación
 - Ciclo Formativo de Grado Superior, Web/Multimedia Management and Webmaster — Cesur
